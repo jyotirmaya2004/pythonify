@@ -1,14 +1,18 @@
 {
-  "name": "pythonify-tmp",
+  "name": "pythonify",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:index": "node scripts/build-search-index.mjs"
   },
   "dependencies": {
+    "cheerio": "^1.2.0",
+    "lottie-react": "^3.1.2",
+    "lucide-react": "^1.88.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

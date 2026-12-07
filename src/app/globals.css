@@ -1,26 +1,289 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html, body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Sphinx / Python Docs Content Styling — Pure Black + Purple & White */
+.python-doc-content {
+  font-size: 0.96875rem;
+  line-height: 1.75;
+  color: #e5e5e5;
+}
+
+.python-doc-content h1 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+  color: #ffffff;
+}
+
+.python-doc-content h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  color: #c084fc;
+}
+
+.python-doc-content h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.55rem;
+  color: #e9d5ff;
+}
+
+.python-doc-content h4 {
+  font-size: 0.975rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.45rem;
+  color: #ffffff;
+}
+
+.python-doc-content p {
+  margin-bottom: 1rem;
+  max-width: 74ch;
+}
+
+.python-doc-content hr {
+  display: none;
+}
+
+.python-doc-content a {
+  color: #c084fc;
+  text-decoration: underline;
+  text-decoration-color: rgba(192, 132, 252, 0.35);
+  text-underline-offset: 3px;
+}
+
+.python-doc-content a:hover {
+  color: #d8b4fe;
+  text-decoration-color: currentColor;
+}
+
+.python-doc-content a.headerlink {
+  margin-left: 0.4rem;
+  opacity: 0;
+  color: #737373;
+  font-weight: 400;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.python-doc-content h1:hover a.headerlink,
+.python-doc-content h2:hover a.headerlink,
+.python-doc-content h3:hover a.headerlink,
+.python-doc-content h4:hover a.headerlink,
+.python-doc-content dt:hover a.headerlink {
+  opacity: 1;
+}
+
+.python-doc-content ul,
+.python-doc-content ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  max-width: 74ch;
+}
+
+.python-doc-content ul {
+  list-style-type: disc;
+}
+
+.python-doc-content ol {
+  list-style-type: decimal;
+}
+
+.python-doc-content li {
+  margin-bottom: 0.35rem;
+}
+
+.python-doc-content code.literal,
+.python-doc-content code.docutils {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  background-color: #111111;
+  color: #d8b4fe;
+}
+
+/* Code Blocks */
+.python-doc-content div.highlight {
+  position: relative;
+  margin: 1.25rem 0;
+  border-radius: 0.5rem;
+  background-color: #0a0a0a;
+  overflow: hidden;
+}
+
+.python-doc-content div.highlight pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  padding-top: 2.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.835rem;
+  line-height: 1.6;
+  color: #f5f5f5;
+}
+
+.pythonify-code-actions {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.55rem;
+  display: flex;
+  gap: 0.35rem;
+  z-index: 5;
+}
+
+.pythonify-code-btn {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 0.18rem 0.5rem;
+  border-radius: 0.25rem;
+  background: #171717;
+  color: #d4d4d4;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.pythonify-code-btn:hover {
+  background: #262626;
+  color: #ffffff;
+}
+
+.pythonify-code-btn-run {
+  background: #6b21a8;
+  color: #ffffff;
+}
+
+.pythonify-code-btn-run:hover {
+  background: #7e22ce;
+}
+
+/* Pygments Syntax Tokens */
+.python-doc-content .highlight .c,
+.python-doc-content .highlight .c1,
+.python-doc-content .highlight .cm { color: #737373; font-style: italic; }
+.python-doc-content .highlight .k,
+.python-doc-content .highlight .kn,
+.python-doc-content .highlight .kd,
+.python-doc-content .highlight .ow { color: #c084fc; font-weight: 500; }
+.python-doc-content .highlight .kc { color: #e879f9; }
+.python-doc-content .highlight .s,
+.python-doc-content .highlight .s1,
+.python-doc-content .highlight .s2,
+.python-doc-content .highlight .sa,
+.python-doc-content .highlight .si,
+.python-doc-content .highlight .sd { color: #d8b4fe; }
+.python-doc-content .highlight .mi,
+.python-doc-content .highlight .mf,
+.python-doc-content .highlight .mh,
+.python-doc-content .highlight .mb { color: #f0abfc; }
+.python-doc-content .highlight .nf,
+.python-doc-content .highlight .fm { color: #ffffff; font-weight: 600; }
+.python-doc-content .highlight .nc { color: #c084fc; font-weight: 600; }
+.python-doc-content .highlight .nb,
+.python-doc-content .highlight .bp { color: #a855f7; }
+.python-doc-content .highlight .gp { color: #525252; user-select: none; }
+.python-doc-content .highlight .go { color: #d4d4d4; }
+.python-doc-content .highlight .o { color: #ffffff; }
+
+/* Admonitions & Version Notes */
+.python-doc-content div.admonition,
+.python-doc-content div.note,
+.python-doc-content div.tip,
+.python-doc-content div.versionadded,
+.python-doc-content div.versionchanged {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.375rem;
+  border-left: 3px solid #a855f7;
+  background-color: #0a0a0a;
+}
+
+.python-doc-content div.warning,
+.python-doc-content div.deprecated {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.375rem;
+  border-left: 3px solid #e879f9;
+  background-color: #0a0a0a;
+}
+
+.python-doc-content p.admonition-title {
+  font-weight: 600;
+  color: #c084fc;
+  margin-bottom: 0.35rem;
+}
+
+/* API Signatures (dl.py) */
+.python-doc-content dl.py > dt {
+  margin-top: 1.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.375rem;
+  background-color: #0a0a0a;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85rem;
+  color: #ffffff;
+  overflow-x: auto;
+}
+
+.python-doc-content dl.py > dd {
+  margin-left: 1.25rem;
+  margin-top: 0.75rem;
+  padding-left: 1rem;
+  border-left: 2px solid #262626;
+}
+
+/* Tables (no horizontal lines) */
+.python-doc-content table.docutils {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.python-doc-content table.docutils th,
+.python-doc-content table.docutils td {
+  padding: 0.55rem 0.85rem;
+  text-align: left;
+  background-color: #0a0a0a;
+}
+
+.python-doc-content table.docutils th {
+  background-color: #141414;
+  color: #c084fc;
+  font-weight: 600;
+}
+
+.python-doc-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.375rem;
 }
